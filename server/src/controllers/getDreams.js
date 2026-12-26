@@ -1,14 +1,13 @@
 import { findAll, findById } from '../models/dreamModel.js'
 
 export function getAllDreams(req, res) {
-  const { search = '' } = req.query
+  const search = req.query.search ?? ''
 
   if (typeof search !== 'string') {
     return res.status(400).json({ message: 'Search must be a string' })
   }
 
-  const dreams = findAll(search)
-  res.status(200).json(dreams)
+  res.json(findAll(search))
 }
 
 export function getDreamById(req, res) {
@@ -18,5 +17,5 @@ export function getDreamById(req, res) {
     return res.status(404).json({ message: 'Dream not found' })
   }
 
-  res.status(200).json(dream)
+  res.json(dream)
 }
