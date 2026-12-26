@@ -50,7 +50,9 @@
     </div>
   </div>
   <main class="wrap">
-    <div id="notice" role="alert" hidden></div>
+    <div id="notice" role="alert" hidden>
+      <span id="message"></span><button id="reload">Reload</button>
+    </div>
     <section id="journal" aria-label="Dream entries">
       <div class="filters">
         <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search your dreams..." aria-label="Search dreams"></label>
@@ -61,8 +63,20 @@
         <div class="sort"><span data-icon="arrow-down-wide-narrow"></span><select id="sort" aria-label="Sort by date"><option value="new">Newest first</option><option value="old">Oldest first</option></select><span data-icon="chevron-down"></span></div>
       </div>
       <div id="entries"></div>
+      <div class="empty" id="emptyJournal" hidden>
+        <h2>Your journal is empty</h2>
+        <button class="primary" id="firstDream">New dream</button>
+      </div>
+      <div class="empty" id="noMatches" hidden>
+        <h2>No matching dreams</h2>
+        <button class="primary" id="clearFilters">Clear filters</button>
+      </div>
     </section>
-    <section id="insights" hidden aria-label="Dream insights"></section>
+    <section id="insights" hidden aria-label="Dream insights">
+      <h2>Emotion breakdown</h2>
+      <p id="noStats" hidden>Record your first dream to see your emotions here.</p>
+      <div id="stats"></div>
+    </section>
     <footer></footer>
   </main>
   <dialog id="editor" aria-labelledby="editHeading">

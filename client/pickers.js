@@ -8,10 +8,10 @@ function setupPickers() {
   if (panel.showPopover) panel.popover = 'manual'
 
   function button(text, style, action) {
-    const b = element('button', text, style)
-    b.type = 'button'
-    b.onclick = action
-    return b
+    const item = element('button', text, style)
+    item.type = 'button'
+    item.onclick = action
+    return item
   }
 
   function close(restore = true) {
@@ -28,27 +28,32 @@ function setupPickers() {
   // Fit above or below the field without pushing the journal down.
   function position() {
     if (!active) return
-    const r = active.getBoundingClientRect()
+    const field = active.getBoundingClientRect()
     const view = window.visualViewport
     const top = view?.offsetTop || 0
     const bottom = top + (view?.height || innerHeight)
     const width = document.documentElement.clientWidth
-    if (r.bottom < top || r.top > bottom) return close(false)
+    if (field.bottom < top || field.top > bottom) return close(false)
+
     const calendar = panel.classList.contains('calendar')
-    const desired = calendar ? Math.min(322, Math.max(276, r.width)) : Math.max(168, r.width)
+    let desired = Math.max(168, field.width)
+    if (calendar) desired = Math.min(322, Math.max(276, field.width))
     panel.style.width = Math.min(width - 24, desired) + 'px'
-    const spaceBelow = bottom - r.bottom - 20
-    const spaceAbove = r.top - top - 20
+
+    const spaceBelow = bottom - field.bottom - 20
+    const spaceAbove = field.top - top - 20
     const above = spaceBelow < panel.scrollHeight + 2 && spaceAbove > spaceBelow
     const space = above ? spaceAbove : spaceBelow
     const centered = space < (calendar ? 268 : 115)
-    panel.style.maxHeight = Math.max(0, centered ? bottom - top - 24 : space) + 'px'
-    const centeredDate = calendar && panel.offsetWidth > r.width
-    const start = centeredDate ? r.left + (r.width - panel.offsetWidth) / 2 : r.left
-    const left = Math.min(start, width - panel.offsetWidth - 12)
-    const y = centered ? (top + bottom - panel.offsetHeight) / 2 :
-      above ? r.top - panel.offsetHeight - 8 : r.bottom + 8
-    panel.style.left = Math.max(12, left) + 'px'
+    const maxHeight = centered ? bottom - top - 24 : space
+    panel.style.maxHeight = Math.max(0, maxHeight) + 'px'
+
+    let left = field.left
+    if (calendar && panel.offsetWidth > field.width) left -= (panel.offsetWidth - field.width) / 2
+    let y = field.bottom + 8
+    if (above) y = field.top - panel.offsetHeight - 8
+    if (centered) y = (top + bottom - panel.offsetHeight) / 2
+    panel.style.left = Math.max(12, Math.min(left, width - panel.offsetWidth - 12)) + 'px'
     panel.style.top = y + 'px'
     panel.style.transformOrigin = above ? 'bottom' : 'top'
   }
@@ -71,12 +76,11 @@ function setupPickers() {
     if (panel.showPopover) panel.showPopover()
     panel.scrollTop = 0
     position()
-    const target = panel.querySelector('[tabindex="0"]')
-    target.focus({preventScroll:true})
-    reveal(target)
+    focusItem(panel.querySelector('[tabindex="0"]'))
   }
 
-  function reveal(item) {
+  function focusItem(item) {
+    item.focus({ preventScroll: true })
     const bounds = panel.getBoundingClientRect()
     const rect = item.getBoundingClientRect()
     if (rect.top < bounds.top + 6) panel.scrollTop += rect.top - bounds.top - 6
@@ -105,11 +109,11 @@ function setupPickers() {
       return item
     })
     panel.onkeydown = event => {
-      const i = items.indexOf(event.target)
+      const index = items.indexOf(event.target)
       const key = event.key
       let next
-      if (key === 'ArrowDown') next = (i + 1) % items.length
-      else if (key === 'ArrowUp') next = (i + items.length - 1) % items.length
+      if (key === 'ArrowDown') next = (index + 1) % items.length
+      else if (key === 'ArrowUp') next = (index + items.length - 1) % items.length
       else if (key === 'Home') next = 0
       else if (key === 'End') next = items.length - 1
       else if (key.length === 1 && key !== ' ') {
@@ -117,23 +121,23 @@ function setupPickers() {
       }
       if (next === undefined || next < 0) return
       event.preventDefault()
-      items[i].tabIndex = -1
+      items[index].tabIndex = -1
       items[next].tabIndex = 0
-      items[next].focus({preventScroll:true})
-      reveal(items[next])
+      focusItem(items[next])
     }
   }
 
   function calendarView(field) {
-    const current = today()
+    const current = dateValue()
     let cursor = new Date((field.value || current) + 'T12:00:00')
     let months = false
-    const iso = d => [String(d.getFullYear()).padStart(4,'0'),
-      String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-')
     const head = element('div', '', 'cal-head')
     const prev = button('', 'cal-nav', () => step(-1))
     const next = button('', 'cal-nav', () => step(1))
-    const title = button('', 'cal-title', () => { months = !months; draw() })
+    const title = button('', 'cal-title', () => {
+      months = !months
+      draw()
+    })
     prev.append(icon('chevron-left'))
     next.append(icon('chevron-right'))
     head.append(prev, title, next)
@@ -150,7 +154,7 @@ function setupPickers() {
       draw()
     }
 
-    function draw() {
+    function draw(focus = false) {
       const year = cursor.getFullYear()
       const month = cursor.getMonth()
       title.textContent = months ? year : cursor.toLocaleDateString('en-US',{month:'long',year:'numeric'})
@@ -161,42 +165,43 @@ function setupPickers() {
       next.disabled = year >= 9999 && (months || month === 11)
       grid.replaceChildren()
       grid.className = months ? 'months' : 'days'
-      if (months) {
-        for (let m = 0; m < 12; m++) {
-          const date = new Date(year, m, 1)
-          const cell = button(date.toLocaleDateString('en-US',{month:'short'}), 'month', () => {
-            cursor = date
-            months = false
-            draw()
-            focusCursor()
-          })
-          cell.tabIndex = m === month ? 0 : -1
-          cell.setAttribute('aria-pressed', iso(date).slice(0,7) === field.value.slice(0,7))
-          grid.append(cell)
-        }
-        return
-      }
-      for (const day of ['Mo','Tu','We','Th','Fr','Sa','Su']) grid.append(element('span', day))
-      const offset = (new Date(year, month, 1).getDay() + 6) % 7
-      for (let i = 1 - offset; i <= 42 - offset; i++) {
-        const d = new Date(year, month, i)
-        const value = iso(d)
-        const cell = button(d.getDate(), 'day', () => choose(field, value))
-        if (d.getMonth() !== month) cell.classList.add('adjacent')
-        if (value === current) cell.setAttribute('aria-current','date')
-        cell.disabled = d.getFullYear() < 100 || d.getFullYear() > 9999
-        cell.setAttribute('aria-label', formatDate(value))
-        cell.setAttribute('aria-pressed', value === field.value)
-        cell.tabIndex = i === cursor.getDate() ? 0 : -1
+      if (months) drawMonths(year, month)
+      else drawDays(year, month)
+      if (focus) focusItem(grid.querySelector('[tabindex="0"]'))
+    }
+
+    function drawMonths(year, month) {
+      for (let index = 0; index < 12; index++) {
+        const date = new Date(year, index, 1)
+        const label = date.toLocaleDateString('en-US', { month: 'short' })
+        const cell = button(label, 'month', () => {
+          cursor = date
+          months = false
+          draw(true)
+        })
+        cell.tabIndex = index === month ? 0 : -1
+        cell.setAttribute('aria-pressed', field.value.startsWith(dateValue(date).slice(0, 7)))
         grid.append(cell)
       }
     }
 
-    function focusCursor() {
-      const item = grid.querySelector('[tabindex="0"]')
-      item.focus({preventScroll:true})
-      reveal(item)
+    function drawDays(year, month) {
+      for (const day of ['Mo','Tu','We','Th','Fr','Sa','Su']) grid.append(element('span', day))
+      const offset = (new Date(year, month, 1).getDay() + 6) % 7
+      for (let day = 1 - offset; day <= 42 - offset; day++) {
+        const date = new Date(year, month, day)
+        const value = dateValue(date)
+        const cell = button(date.getDate(), 'day', () => choose(field, value))
+        if (date.getMonth() !== month) cell.classList.add('adjacent')
+        if (value === current) cell.setAttribute('aria-current','date')
+        cell.disabled = date.getFullYear() < 100 || date.getFullYear() > 9999
+        cell.setAttribute('aria-label', formatDate(value))
+        cell.setAttribute('aria-pressed', value === field.value)
+        cell.tabIndex = day === cursor.getDate() ? 0 : -1
+        grid.append(cell)
+      }
     }
+
     panel.onkeydown = event => {
       if (!grid.contains(event.target)) return
       const row = months ? 3 : 7
@@ -204,35 +209,40 @@ function setupPickers() {
       const amount = moves[event.key]
       if (!amount) return
       event.preventDefault()
-      const d = new Date(cursor)
-      if (months) d.setMonth(d.getMonth() + amount, 1)
-      else d.setDate(d.getDate() + amount)
-      if (d.getFullYear() < 100 || d.getFullYear() > 9999) return
-      cursor = d
-      draw()
-      focusCursor()
+      const date = new Date(cursor)
+      if (months) date.setMonth(date.getMonth() + amount, 1)
+      else date.setDate(date.getDate() + amount)
+      if (date.getFullYear() < 100 || date.getFullYear() > 9999) return
+      cursor = date
+      draw(true)
     }
     draw()
   }
 
   for (const field of document.querySelectorAll('select, input[type=date]')) {
-    const label = field.getAttribute('aria-label') || field.parentElement.closest('.field').querySelector('label').textContent
+    const label = field.getAttribute('aria-label') || field.closest('.field').querySelector('label').textContent
+    const isDate = field.type === 'date'
     const trigger = button('', 'trigger', () => open(trigger, field, label))
     trigger.id = (field.id || field.name) + 'Button'
     trigger.setAttribute('aria-expanded','false')
-    trigger.setAttribute('aria-haspopup',field.type === 'date' ? 'dialog' : 'listbox')
+    trigger.setAttribute('aria-haspopup', isDate ? 'dialog' : 'listbox')
     trigger.onkeydown = event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault()
         open(trigger, field, label)
       }
     }
-    const update = () => {
-      const date = field.type === 'date'
-      const value = date ? (field.value ? formatDate(field.value) : 'Choose date') : field.selectedOptions[0].text
+    function update() {
+      let value
+      if (isDate) value = field.value ? formatDate(field.value) : 'Choose date'
+      else value = field.selectedOptions[0].text
       trigger.textContent = value
       trigger.setAttribute('aria-label', label + ', ' + value)
-      if (date) trigger.append(icon('calendar-days'))
+      if (isDate) trigger.append(icon('calendar-days'))
+      if (field.id === 'sort') {
+        const arrow = field.value === 'new' ? 'arrow-down-wide-narrow' : 'arrow-up-narrow-wide'
+        field.parentElement.querySelector('svg').replaceWith(icon(arrow))
+      }
     }
     field.hidden = true
     field.after(trigger)
