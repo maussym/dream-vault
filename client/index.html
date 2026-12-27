@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0c21">
+  <title>Dream Vault · Journal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Lucide v0.552.0 · assets/License-Lucide.txt -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lucide-moon-star" viewBox="0 0 24 24"><path d="M18 5h4" /><path d="M20 3v4" /><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+    <symbol id="lucide-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
+    <symbol id="lucide-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+    <symbol id="lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+    <symbol id="lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+    <symbol id="lucide-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+    <symbol id="lucide-arrow-down-wide-narrow" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="M11 4h10" /><path d="M11 8h7" /><path d="M11 12h4" /></symbol>
+    <symbol id="lucide-arrow-up-narrow-wide" viewBox="0 0 24 24"><path d="m3 8 4-4 4 4" /><path d="M7 4v16" /><path d="M11 12h4" /><path d="M11 16h7" /><path d="M11 20h10" /></symbol>
+    <symbol id="lucide-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" x2="9.01" y1="9" y2="9" /><line x1="15" x2="15.01" y1="9" y2="9" /></symbol>
+    <symbol id="lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="lucide-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="lucide-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+    <symbol id="lucide-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="lucide-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></symbol>
+    <symbol id="lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="lucide-cloud-lightning" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /><path d="m13 12-3 5h4l-3 5" /></symbol>
+    <symbol id="lucide-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+    <symbol id="lucide-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /><circle cx="12" cy="12" r="10" /></symbol>
+    <symbol id="lucide-frown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M16 16s-1.5-2-4-2-4 2-4 2" /><line x1="9" x2="9.01" y1="9" y2="9" /><line x1="15" x2="15.01" y1="9" y2="9" /></symbol>
+    <symbol id="lucide-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></symbol>
+    <symbol id="lucide-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="lucide-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+    <symbol id="lucide-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  </svg>
+  <div class="sky">
+    <header class="wrap">
+      <div class="brand"><span data-icon="moon-star"></span>Dream Vault</div>
+      <nav aria-label="Main">
+        <button id="journalTab" aria-pressed="true"><span data-icon="book-open"></span>Journal</button>
+        <button id="insightsTab" aria-pressed="false"><span data-icon="chart-column"></span>Insights</button>
+      </nav>
+      <button class="primary" id="add"><span data-icon="plus"></span>New dream</button>
+    </header>
+    <div class="wrap hero">
+      <h1 id="title">Dream <em>journal</em></h1>
+      <p id="subtitle">What do you remember from last night?</p>
+    </div>
+  </div>
+  <main class="wrap">
+    <div id="notice" role="alert" hidden>
+      <span id="message"></span><button id="reload">Reload</button>
+    </div>
+    <section id="journal" aria-label="Dream entries">
+      <div class="filters">
+        <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search your dreams..." aria-label="Search dreams"></label>
+        <div class="choice"><span data-icon="smile"></span><select id="emotionFilter" aria-label="Filter by emotion"><option value="">All emotions</option></select><span data-icon="chevron-down"></span></div>
+        <div class="choice"><span data-icon="tag"></span><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select><span data-icon="chevron-down"></span></div>
+      </div>
+      <div class="row"><h2 id="count" aria-live="polite">Dreams</h2>
+        <div class="sort"><span data-icon="arrow-down-wide-narrow"></span><select id="sort" aria-label="Sort by date"><option value="new">Newest first</option><option value="old">Oldest first</option></select><span data-icon="chevron-down"></span></div>
+      </div>
+      <div id="entries"></div>
+      <div class="empty" id="emptyJournal" hidden>
+        <h2>Your journal is empty</h2>
+        <button class="primary" id="firstDream">New dream</button>
+      </div>
+      <div class="empty" id="noMatches" hidden>
+        <h2>No matching dreams</h2>
+        <button class="primary" id="clearFilters">Clear filters</button>
+      </div>
+    </section>
+    <section id="insights" hidden aria-label="Dream insights">
+      <h2>Emotion breakdown</h2>
+      <p id="noStats" hidden>Record your first dream to see your emotions here.</p>
+      <div id="stats"></div>
+    </section>
+    <footer></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editHeading">
+    <form id="form">
+      <div class="row"><h2 id="editHeading">New dream</h2><button class="close" type="button" aria-label="Close" data-close><span data-icon="x"></span></button></div>
+      <label>Title<input name="title" maxlength="90" required placeholder="Give your dream a name"></label>
+      <div class="field">
+        <label for="dateButton">Dream date</label>
+        <input name="date" type="date" required>
+      </div>
+      <label>Description<textarea name="description" rows="5" maxlength="5000" required placeholder="Where were you? What happened?"></textarea></label>
+      <div class="pair">
+        <div class="field">
+          <label for="emotionButton">Emotion</label>
+          <span class="picker"><select name="emotion" required></select><span data-icon="chevron-down"></span></span>
+        </div>
+        <div class="field">
+          <label for="categoryButton">Category</label>
+          <span class="picker"><select name="category" required></select><span data-icon="chevron-down"></span></span>
+        </div>
+      </div>
+      <p role="alert" class="error"></p>
+      <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" id="save">Save dream</button></div>
+    </form>
+  </dialog>
+  <dialog id="reader" aria-labelledby="readTitle">
+    <div class="row"><div id="readMood"></div><button class="close" data-close aria-label="Close"><span data-icon="x"></span></button></div>
+    <h2 id="readTitle"></h2><p id="readMeta"></p><p id="story"></p>
+    <p role="alert" class="error"></p>
+    <div class="actions"><button class="danger" id="remove"><span data-icon="trash-2"></span>Delete</button><button class="primary" id="edit"><span data-icon="pencil"></span>Edit dream</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmHeading">
+    <h2 id="confirmHeading">Delete this dream?</h2><p id="warning"></p>
+    <p role="alert" class="error"></p>
+    <div class="actions"><button data-close>Cancel</button><button class="danger fill" id="destroy">Delete dream</button></div>
+  </dialog>
+  <script src="icons.js"></script>
+  <script src="api.js"></script>
+  <script src="pickers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
