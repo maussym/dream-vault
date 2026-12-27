@@ -2,7 +2,7 @@
 
 Dream Vault is a dream journal for recording, searching and editing dreams and reviewing emotions over time.
 
-**Team** — Maussymzhan Makazhan (team leader, [@maussym](https://github.com/maussym)) and Baubek Serikbay ([@winux125](https://github.com/winux125)).
+**Team** — Maussymzhan Makazhan ([@maussym](https://github.com/maussym)) and Baubek Serikbay ([@winux125](https://github.com/winux125)).
 
 ## Run locally
 
